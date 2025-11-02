@@ -1,0 +1,50 @@
+{
+    "model_path": "best.pt",
+    "device": "auto",
+    "log_level": "INFO",
+    "log_file": "./logs/snake_detection.log",
+    "detection": {
+        "confidence_threshold": 0.5,
+        "iou_threshold": 0.4,
+        "target_classes": [
+            "snake"
+        ],
+        "input_size": [
+            640,
+            640
+        ]
+    },
+    "camera": {
+        "source": 0,
+        "fps": 30,
+        "resolution": [
+            1280,
+            720
+        ],
+        "buffer_size": 1
+    },
+    "alert": {
+        "email_enabled": false,
+        "sms_enabled": false,
+        "sound_enabled": true,
+        "webhook_enabled": false,
+        "email_recipients": [],
+        "smtp_server": "smtp.gmail.com",
+        "smtp_port": 587,
+        "email_user": "",
+        "email_password": "",
+        "webhook_url": "",
+        "sound_file": "alert.wav",
+        "cooldown_seconds": 30
+    },
+    "video_saver": {
+        "save_enabled": true,
+        "save_path": "./detections",
+        "pre_detection_seconds": 5,
+        "post_detection_seconds": 10,
+        "max_clip_duration": 60,
+        "video_format": "mp4",
+        "video_codec": "mp4v",
+        "compression_quality": 80
+    }
+}

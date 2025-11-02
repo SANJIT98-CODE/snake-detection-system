@@ -1,0 +1,103 @@
+{
+  "name": "snake-detection-desktop",
+  "version": "1.0.0",
+  "description": "Snake Detection System Desktop Application — detects snakes in real time using YOLOv9 + Flask backend integration.",
+  "author": {
+    "name": "Sanjit Shikari",
+    "email": "officesanjit@gmail.com",
+    "url": "https://github.com/SANJIT98-CODE"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/SANJIT98-CODE/snake-detection-system",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "cross-env": "^7.0.3",
+    "electron": "^38.3.0",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^7.2.0"
+  },
+  "scripts": {
+    "start": "echo 'Do not run React from desktop folder'; exit 1",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"cross-env BROWSER=none npm start --prefix ../frontend\" \"wait-on http://localhost:3000 && electron .\"",
+    "build-frontend": "cd ../frontend && npm run build",
+    "electron-pack": "npm run build-frontend && electron-builder",
+    "dist": "npm run build-frontend && electron-builder --publish=never",
+    "dist-mac": "npm run build-frontend && electron-builder --mac --publish=never",
+    "dist-win": "npm run build-frontend && electron-builder --win --publish=never",
+    "dist-linux": "npm run build-frontend && electron-builder --linux --publish=never"
+  },
+  "build": {
+    "appId": "com.snakedetection.app",
+    "productName": "Snake Detection System",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "node_modules/**/*",
+      "!node_modules/.cache/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/build",
+        "to": "frontend/build",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../backend/dist",
+        "to": "backend/dist",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../backend/models",
+        "to": "backend/models",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../backend/config.json",
+        "to": "backend/config.json"
+      },
+      {
+        "from": "../backend/sounds",
+        "to": "backend/sounds",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png",
+      "category": "Utility"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "axios": "^1.12.2"
+  }
+}

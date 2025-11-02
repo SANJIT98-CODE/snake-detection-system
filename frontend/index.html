@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Snake Detection Dashboard</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Snake Detection Dashboard</h1>
+
+    <button id="start-btn">Start Detection</button>
+    <button id="stop-btn">Stop Detection</button>
+
+    <h2>Live Stats</h2>
+    <pre id="stats">Waiting for data...</pre>
+
+    <script>
+        const socket = io("http://127.0.0.1:5001"); // connect to your Flask-SocketIO server
+
+        // Handle incoming stats from server
+        socket.on("detection_stats", (data) => {
+            document.getElementById("stats").textContent = JSON.stringify(data, null, 2);
+        });
+
+        // Send start/stop commands
+        document.getElementById("start-btn").addEventListener("click", () => {
+            socket.emit("start_detection");
+        });
+
+        document.getElementById("stop-btn").addEventListener("click", () => {
+            socket.emit("stop_detection");
+        });
+    </script>
+</body>
+</html>
+

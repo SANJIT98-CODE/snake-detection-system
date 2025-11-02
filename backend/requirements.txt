@@ -1,0 +1,9 @@
+flask
+flask-cors
+flask-socketio
+torch
+opencv-python
+ultralytics
+pygame
+requests
+
